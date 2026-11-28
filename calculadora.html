@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<body>
+    <form id="form-calc">
+        a: <input type="number" step="any" name="a" id="a" required> <br> 
+        operador: <input type="text" name="op" id="op" placeholder="+, -, *, /" required> <br>
+        b: <input type="number" step="any" name="b" id="b" required> <br>
+        <input type="submit" value="Enviar">
+    </form>
+
+    <h1 id="resultado">Resultado: </h1>
+
+    <script>
+        document.getElementById('form-calc').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const a = document.getElementById('a').value;
+            const b = document.getElementById('b').value;
+            const op = document.getElementById('op').value;
+
+            const url = `calculadora.php?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}&op=${encodeURIComponent(op)}`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(dados => {
+                    document.getElementById('resultado').innerText = `Resultado: ${dados.resultado}`;
+                })
+                .catch(erro => {
+                    console.error('Erro na requisição:', erro);
+                    document.getElementById('resultado').innerText = 'Resultado: Erro ao comunicar com o servidor.';
+                });
+        });
+    </script>
+</body>
+</html>
